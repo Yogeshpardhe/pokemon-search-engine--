@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pokemon Search</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+margin-top:50px;
+}
+
+input,button{
+padding:10px;
+font-size:16px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px auto;
+width:300px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Pokemon Search Engine</h1>
+
+<input type="text"
+id="pokemonName"
+placeholder="Enter Pokemon">
+
+<button onclick="searchPokemon()">
+Search
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function searchPokemon(){
+
+let name =
+document.getElementById(
+"pokemonName").value;
+
+fetch(
+"http://localhost:8081/api/pokemon/"+name)
+
+.then(response => response.json())
+
+.then(data => {
+
+document.getElementById(
+"result").innerHTML =
+
+'<div class="card">'+
+'<h2>'+data.name+'</h2>'+
+'<img src="'+data.sprites.front_default+'">'+
+'<p>Height: '+data.height+'</p>'+
+'<p>Weight: '+data.weight+'</p>'+
+'</div>';
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
